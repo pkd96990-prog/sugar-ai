@@ -53,7 +53,7 @@ class HuggingFaceProvider(BaseProvider):
             model_obj = AutoModelForCausalLM.from_pretrained(
                 model_name,
                 quantization_config=bnb_config,
-                torch_dtype=torch.float16,
+                dtype=torch.float16,
                 device_map="auto"
             )
             self._pipeline = pipeline(
@@ -69,7 +69,7 @@ class HuggingFaceProvider(BaseProvider):
                 model=model_name,
                 max_new_tokens=1024,
                 truncation=True,
-                torch_dtype=dtype,
+                dtype=dtype,
                 device=device,
             )
 
